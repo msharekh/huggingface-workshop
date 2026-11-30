@@ -21,10 +21,11 @@ A step-by-step study plan for learning Hugging Face with Python. Each stage buil
 ### 0.2 Environment setup
 - **Description:** Create an isolated Python environment and install the core libraries.
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install transformers datasets torch huggingface_hub accelerate
+uv venv --python 3.12 .venv && source .venv/bin/activate
+uv pip install -r requirements.txt
 ```
-- **Tip:** On a Mac, PyTorch can use the Apple GPU (`device="mps"`). Otherwise the CPU is fine for small models.
+- **Intel Mac note:** PyTorch's last Intel-Mac build is 2.2.2, and it only supports Python ≤ 3.12. The newest `transformers` (5.x) needs torch ≥ 2.6. That's why [requirements.txt](requirements.txt) pins `torch==2.2.2`, `numpy<2`, `transformers<5` and `pyarrow<20`. The models run on the CPU, which is fine for the small models in this roadmap.
+- **Tip:** On an Apple Silicon Mac (M1 or later) you don't need these pins, and PyTorch can use the GPU (`device="mps"`).
 
 ### 0.3 Account and access token
 - **Description:** Sign up, create a *Read* token (Settings → Access Tokens), then log in. Gated models (such as Llama) and uploading your own work need this token.

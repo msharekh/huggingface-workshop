@@ -1,0 +1,9 @@
+# Pinned for Intel (x86_64) Mac: PyTorch has no Intel-Mac builds after 2.2.2.
+# Requires Python 3.12 or older.
+torch==2.2.2
+numpy<2
+transformers<5
+pyarrow<20
+datasets
+huggingface_hub
+accelerate
